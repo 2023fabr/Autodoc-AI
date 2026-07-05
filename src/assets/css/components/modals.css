@@ -1,0 +1,52 @@
+/* ============================
+   MODALS & OVERLAYS
+   ============================ */
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    z-index:var(--z-modal);
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(4px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    animation:fadeIn .2s ease;
+}
+
+.modal{
+    background:var(--bg-elevated);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-xl);
+    width:100%;
+    max-width:520px;
+    max-height:90vh;
+    overflow-y:auto;
+    animation:scaleIn .2s ease;
+}
+
+.modal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 24px;
+    border-bottom:1px solid var(--line);
+}
+.modal-header h2{
+    font-size:var(--text-lg);
+}
+
+.modal-body{
+    padding:24px;
+}
+
+.modal-footer{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:12px;
+    padding:16px 24px;
+    border-top:1px solid var(--line);
+}

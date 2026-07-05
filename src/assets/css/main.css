@@ -1,0 +1,30 @@
+/* ============================
+   MAIN CSS ENTRY POINT
+   ============================ */
+
+@import './base/variables.css';
+@import './base/reset.css';
+@import './base/typography.css';
+@import './components/buttons.css';
+@import './components/forms.css';
+@import './components/cards.css';
+@import './components/navigation.css';
+@import './components/modals.css';
+@import './components/tooltips.css';
+@import './components/tables.css';
+@import './components/avatars.css';
+@import './components/badges.css';
+@import './components/inputs.css';
+@import './components/dropdowns.css';
+@import './pages/index.css';
+@import './pages/dashboard.css';
+@import './pages/generar.css';
+@import './pages/chat.css';
+@import './pages/relaciones.css';
+@import './pages/biblioteca.css';
+@import './utils/helpers.css';
+@import './utils/animations.css';
+@import './utils/layout.css';
+
+/* option text color — ensures readability on dark themes */
+option{color:#000;background:#fff;}

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca documental - AutoDoc AI</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script defer src="../assets/js/core/data.js"></script>
+    <script defer src="../assets/js/pages/biblioteca.js"></script>
+</head>
+<body>
+
+<main class="biblio-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="biblio-sidebar" id="biblioSidebar">
+        <a class="biblio-back" href="dashboard.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Volver al dashboard
+        </a>
+
+        <div class="biblio-sidebar-section">
+            <span class="biblio-sidebar-heading">Documentos</span>
+            <nav class="biblio-sidenav">
+                <a class="biblio-sidenav-link active" href="#">
+                    <svg class="biblio-sidenav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    Todos los documentos
+                </a>
+                <a class="biblio-sidenav-link" href="#">
+                    <svg class="biblio-sidenav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    Favoritos
+                </a>
+                <a class="biblio-sidenav-link" href="#">
+                    <svg class="biblio-sidenav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Recientes
+                </a>
+                <a class="biblio-sidenav-link" href="#">
+                    <svg class="biblio-sidenav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    Papelera
+                    <span class="biblio-trash-count">0</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="biblio-sidebar-divider"></div>
+
+        <div class="biblio-sidebar-section">
+            <span class="biblio-sidebar-heading">Proyectos</span>
+            <nav class="biblio-sidenav">
+                <a class="biblio-sidenav-link" href="#">
+                    <svg class="biblio-sidenav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    Auditor&iacute;a 2026
+                </a>
+                <a class="biblio-sidenav-link" href="#">
+                    <svg class="biblio-sidenav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    Legal ABC
+                </a>
+                <a class="biblio-sidenav-link" href="#">
+                    <svg class="biblio-sidenav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    Finanzas Q1
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- WORKSPACE -->
+    <section class="biblio-workspace">
+
+        <!-- HEADER -->
+        <header class="biblio-header">
+            <button class="biblio-sidebar-toggle" id="sidebarToggle" aria-label="Abrir panel">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <h1 class="biblio-header-title">Biblioteca documental</h1>
+            <div class="biblio-header-actions">
+                <button class="biblio-btn biblio-btn-primary" id="newDocBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    Nuevo documento
+                </button>
+                <button class="biblio-btn biblio-btn-accent" id="uploadBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Subir archivo
+                </button>
+            </div>
+        </header>
+
+        <!-- TOOLBAR -->
+        <div class="biblio-toolbar">
+            <div class="biblio-toolbar-search">
+                <svg class="biblio-toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="search" id="biblioSearchInput" placeholder="Buscar por nombre, contenido, etiquetas o proyecto...">
+            </div>
+            <div class="biblio-view-toggle">
+                <button class="biblio-view-btn active" id="viewGrid" title="Cuadr&iacute;cula">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                </button>
+                <button class="biblio-view-btn" id="viewList" title="Lista">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- BODY -->
+        <div class="biblio-body" id="biblioBody">
+
+            <!-- Grid view -->
+            <div class="biblio-grid" id="biblioGridView">
+                <!-- Empty state -->
+                <div class="biblio-empty">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    <h3>La biblioteca est&aacute; vac&iacute;a</h3>
+                    <p>Genera un documento con IA o sube un archivo para comenzar.</p>
+                </div>
+
+                <!-- Document card template -->
+                <article class="biblio-card" data-id="" style="display:none;">
+                    <div class="biblio-card-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    </div>
+                    <div class="biblio-card-body">
+                        <div class="biblio-card-title">Nombre del documento</div>
+                        <div class="biblio-card-meta">
+                            <span class="biblio-card-badge type-badge">Tipo</span>
+                            <span class="biblio-card-badge format-badge">PDF</span>
+                        </div>
+                        <div class="biblio-card-footer">
+                            <span class="biblio-card-date">Fecha</span>
+                            <span class="biblio-card-size">0 MB</span>
+                            <span class="biblio-card-status">Estado</span>
+                        </div>
+                    </div>
+                    <div class="biblio-card-actions">
+                        <button class="biblio-act-btn" title="Abrir"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></button>
+                        <button class="biblio-act-btn" title="Editar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
+                        <button class="biblio-act-btn" title="Renombrar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
+                        <button class="biblio-act-btn" title="Descargar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></button>
+                        <button class="biblio-act-btn" title="Duplicar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
+                        <button class="biblio-act-btn" title="Ver en Mapa documental"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4m10-10h-4M6 12H2"></path></svg></button>
+                        <button class="biblio-act-btn" title="Abrir en Chat IA"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></button>
+                        <button class="biblio-act-btn biblio-act-danger" title="Eliminar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- List view (hidden by default) -->
+            <div class="biblio-list" id="biblioListView" style="display:none;">
+                <table class="biblio-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Tipo</th>
+                            <th>Formato</th>
+                            <th>Modificaci&oacute;n</th>
+                            <th>Tama&ntilde;o</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="biblioTableBody">
+                        <tr class="biblio-empty-row">
+                            <td colspan="7">No hay documentos para mostrar.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <footer class="biblio-stats">
+            <div class="biblio-stat"><span class="biblio-stat-value" id="statDocs">0</span><span class="biblio-stat-label">Documentos</span></div>
+            <div class="biblio-stat"><span class="biblio-stat-value" id="statIa">0</span><span class="biblio-stat-label">Generados IA</span></div>
+            <div class="biblio-stat"><span class="biblio-stat-value" id="statUploaded">0</span><span class="biblio-stat-label">Subidos</span></div>
+            <div class="biblio-stat"><span class="biblio-stat-value" id="statSize">0 MB</span><span class="biblio-stat-label">Espacio</span></div>
+        </footer>
+    </section>
+
+    <!-- INFO PANEL -->
+    <aside class="biblio-info-panel" id="biblioInfoPanel">
+        <div class="biblio-info-empty" id="biblioInfoEmpty">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            <h4>Selecciona un documento</h4>
+            <p>Haz clic sobre cualquier archivo para ver su informaci&oacute;n detallada.</p>
+        </div>
+
+        <div class="biblio-info-detail" id="biblioInfoDetail">
+            <div class="biblio-info-header">
+                <span class="biblio-info-badge" id="infoFormat">PDF</span>
+                <button class="biblio-info-close" id="infoPanelClose">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <h3 class="biblio-info-name" id="infoDocName">Nombre del documento</h3>
+
+            <div class="biblio-info-grid">
+                <div class="biblio-info-field">
+                    <span class="biblio-info-label">Tipo de documento</span>
+                    <span class="biblio-info-value" id="infoTipo">&mdash;</span>
+                </div>
+                <div class="biblio-info-field">
+                    <span class="biblio-info-label">Formato</span>
+                    <span class="biblio-info-value" id="infoFormato">&mdash;</span>
+                </div>
+                <div class="biblio-info-field">
+                    <span class="biblio-info-label">Fecha de creaci&oacute;n</span>
+                    <span class="biblio-info-value" id="infoFechaCreacion">&mdash;</span>
+                </div>
+                <div class="biblio-info-field">
+                    <span class="biblio-info-label">&Uacute;ltima modificaci&oacute;n</span>
+                    <span class="biblio-info-value" id="infoUltimaMod">&mdash;</span>
+                </div>
+                <div class="biblio-info-field">
+                    <span class="biblio-info-label">Tama&ntilde;o</span>
+                    <span class="biblio-info-value" id="infoTamano">&mdash;</span>
+                </div>
+                <div class="biblio-info-field">
+                    <span class="biblio-info-label">Estado</span>
+                    <span class="biblio-info-value" id="infoEstado">&mdash;</span>
+                </div>
+            </div>
+
+            <div class="biblio-info-block">
+                <h4 class="biblio-info-subtitle">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4m10-10h-4M6 12H2"></path></svg>
+                    Relaciones
+                </h4>
+                <div class="biblio-related-list" id="infoRelated">
+                    <div class="biblio-related-empty">No hay relaciones registradas.</div>
+                </div>
+            </div>
+
+            <div class="biblio-info-block">
+                <h4 class="biblio-info-subtitle">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"></path><path d="M12 2a10 10 0 1 0 10 10"></path></svg>
+                    Historial de versiones
+                </h4>
+                <div class="biblio-versions" id="infoVersions">
+                    <div class="biblio-related-empty">No hay versiones registradas.</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+</main>
+
+</body>
+</html>

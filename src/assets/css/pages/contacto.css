@@ -1,0 +1,16 @@
+/* ============================
+   PAGES - Contacto
+   ============================ */
+
+.contacto-container{
+    width:min(700px,calc(100% - 40px));
+    margin:60px auto;
+    padding:34px;
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    background:var(--panel);
+}
+.contacto-container h1{
+    margin-bottom:24px;
+    text-align:center;
+}

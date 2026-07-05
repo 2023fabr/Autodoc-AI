@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa documental - AutoDoc AI</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <script defer src="../assets/js/core/data.js"></script>
+    <script defer src="../assets/js/pages/documental.js"></script>
+</head>
+<body>
+
+<main class="map-shell">
+
+    <!-- SIDEBAR - FILTROS -->
+    <aside class="map-sidebar" id="mapSidebar">
+        <a class="map-back" href="dashboard.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Volver al dashboard
+        </a>
+
+        <div class="map-filters">
+
+            <!-- Proyecto activo -->
+            <div class="map-filter-group">
+                <label class="map-filter-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    Proyecto activo
+                </label>
+                <select class="map-project-select" id="projectSelect">
+                    <option value="auditoria-2026">Auditor&iacute;a 2026</option>
+                    <option value="legal-abc">Legal ABC</option>
+                    <option value="finanzas-q1">Finanzas Q1</option>
+                </select>
+            </div>
+
+            <div class="map-filter-group">
+                <label class="map-filter-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    Buscar documento
+                </label>
+                <div class="map-search">
+                    <input type="search" id="mapSearch" placeholder="Nombre o cliente...">
+                </div>
+            </div>
+
+            <div class="map-filter-group">
+                <label class="map-toggle">
+                    <input type="checkbox" checked id="toggleIa">
+                    <span class="map-toggle-track"><span class="map-toggle-thumb"></span></span>
+                    <span class="map-toggle-label">Relaciones IA</span>
+                    <span class="map-badge map-badge-ia">IA</span>
+                </label>
+                <label class="map-toggle">
+                    <input type="checkbox" checked id="toggleManual">
+                    <span class="map-toggle-track"><span class="map-toggle-thumb"></span></span>
+                    <span class="map-toggle-label">Relaciones manuales</span>
+                    <span class="map-badge map-badge-manual">M</span>
+                </label>
+            </div>
+
+            <div class="map-filter-group">
+                <label class="map-filter-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    Filtro por fechas
+                </label>
+                <div class="map-date-range">
+                    <input type="date" id="filterDateFrom" title="Desde">
+                    <span class="map-date-sep">&mdash;</span>
+                    <input type="date" id="filterDateTo" title="Hasta">
+                </div>
+            </div>
+
+            <button class="map-btn map-btn-secondary" id="resetViewBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                Restablecer vista
+            </button>
+        </div>
+
+        <div class="map-sidebar-footer">
+            <span class="map-sidebar-hint">Cada proyecto tiene su propio mapa documental independiente.</span>
+        </div>
+    </aside>
+
+    <!-- WORKSPACE -->
+    <section class="map-workspace">
+
+        <!-- HEADER -->
+        <header class="map-header">
+            <button class="map-sidebar-toggle" id="sidebarToggle" aria-label="Abrir filtros">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+            <h1 class="map-header-title">Mapa documental</h1>
+            <div class="map-header-toolbar">
+                <div class="map-zoom-group">
+                    <button class="map-icon-btn" id="zoomInBtn" title="Acercar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                    <span class="map-zoom-level" id="zoomLevel">100%</span>
+                    <button class="map-icon-btn" id="zoomOutBtn" title="Alejar">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                    </button>
+                    <span class="map-zoom-divider"></span>
+                    <button class="map-icon-btn" id="centerBtn" title="Centrar diagrama">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4m10-10h-4M6 12H2"></path></svg>
+                    </button>
+                </div>
+                <button class="map-btn map-btn-accent" id="createRelBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Nuevo mapa
+                </button>
+            </div>
+        </header>
+
+        <!-- BODY -->
+        <div class="map-body">
+
+            <!-- GRAPH AREA -->
+            <div class="map-graph-area">
+                <div class="map-graph" id="mapGraph" data-project="auditoria-2026">
+
+                    <!-- Empty panel (overlay que bloquea el mapa vac&iacute;o) -->
+                    <div class="map-empty-panel" id="mapEmptyPanel">
+                        <div class="map-empty-body">
+                            <div class="map-empty-icon">
+                                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4m10-10h-4M6 12H2"></path><path d="M19.07 4.93l-2.83 2.83M8.76 13.24l-2.83 2.83M19.07 19.07l-2.83-2.83M8.76 10.76l-2.83-2.83"></path></svg>
+                            </div>
+                            <h3>Mapa documental</h3>
+                            <p>El proyecto seleccionado a&uacute;n no tiene documentos. Genera tu primer documento o cambia de proyecto para explorar conexiones existentes.</p>
+                            <div class="map-empty-actions">
+                                <a href="generar.html" class="map-btn map-btn-primary">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                                    Generar primer documento
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Canvas desplazable (pan & zoom) -->
+                    <div class="map-canvas" id="mapCanvas">
+
+                        <!-- Project indicator -->
+                        <div class="map-project-indicator" id="mapProjectIndicator">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                            <span id="activeProjectName">Auditor&iacute;a 2026</span>
+                        </div>
+
+                        <!-- EDGES -->
+                        <div class="map-edges" id="mapEdges" data-project="auditoria-2026">
+                            <svg class="map-edges-svg" width="100%" height="100%" preserveAspectRatio="none"></svg>
+                        </div>
+
+                        <!-- NODOS -->
+                        <div class="map-nodes" id="mapNodes" data-project="auditoria-2026"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- Node context menu -->
+                <div class="map-context-menu" id="mapContextMenu" style="display:none;">
+                    <div class="map-context-header">
+                        <span class="map-context-name" id="ctxDocName">Documento</span>
+                        <button class="map-context-close" id="ctxCloseBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        </button>
+                    </div>
+                    <div class="map-context-actions">
+                        <button class="map-context-item" data-action="open">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                            Abrir documento
+                        </button>
+                        <button class="map-context-item" data-action="relations">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+                            Ver relaciones
+                        </button>
+                        <button class="map-context-item" data-action="hide">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                            Ocultar nodo
+                        </button>
+                        <button class="map-context-item" data-action="pin">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"></path><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><path d="M7 23l-4-4 4-4"></path><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                            Fijar nodo
+                        </button>
+                        <div class="map-context-divider"></div>
+                        <button class="map-context-item" data-action="delete-rel">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                            Eliminar relaci&oacute;n manual
+                        </button>
+                        <button class="map-context-item" data-action="create-rel">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            Crear nueva relaci&oacute;n
+                        </button>
+                        <div class="map-context-divider"></div>
+                        <button class="map-context-item" data-action="chat">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            Consultar con Chat IA
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- INFO PANEL -->
+            <aside class="map-info-panel" id="mapInfoPanel">
+                <!-- Empty state -->
+                <div class="map-info-empty" id="mapInfoEmpty">
+                    <div class="map-info-empty-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4m10-10h-4M6 12H2"></path></svg>
+                    </div>
+                    <h4>Selecciona un nodo</h4>
+                    <p>Haz clic sobre cualquier documento en el diagrama para ver sus detalles y relaciones.</p>
+                </div>
+
+                <!-- Doc detail -->
+                <div class="map-info-detail" id="mapInfoDetail">
+                    <div class="map-info-header">
+                        <span class="map-info-badge" id="infoDocType">&mdash;</span>
+                        <button class="map-info-close" id="infoPanelClose">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        </button>
+                    </div>
+                    <h3 class="map-info-name" id="infoDocName">Nombre del documento</h3>
+
+                    <div class="map-info-grid">
+                        <div class="map-info-field">
+                            <span class="map-info-label">Cliente o entidad</span>
+                            <span class="map-info-value" id="infoCliente">&mdash;</span>
+                        </div>
+                        <div class="map-info-field">
+                            <span class="map-info-label">Tipo de documento</span>
+                            <span class="map-info-value" id="infoTipo">&mdash;</span>
+                        </div>
+                        <div class="map-info-field">
+                            <span class="map-info-label">Fecha de creaci&oacute;n</span>
+                            <span class="map-info-value" id="infoFecha">&mdash;</span>
+                        </div>
+                        <div class="map-info-field">
+                            <span class="map-info-label">Estado</span>
+                            <span class="map-info-value" id="infoEstado">&mdash;</span>
+                        </div>
+                    </div>
+
+                    <div class="map-info-block">
+                        <h4 class="map-info-subtitle">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4m10-10h-4M6 12H2"></path></svg>
+                            Documentos relacionados
+                        </h4>
+                        <div class="map-related-list" id="infoRelatedDocs">
+                            <div class="map-related-empty">No hay documentos relacionados en este proyecto.</div>
+                        </div>
+                    </div>
+
+                    <div class="map-info-block">
+                        <h4 class="map-info-subtitle">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                            Motivo de la relaci&oacute;n
+                        </h4>
+                        <div class="map-reasons" id="infoReasons">
+                            <div class="map-related-empty">Selecciona una conexi&oacute;n para ver el motivo.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manual relation form -->
+                <div class="map-manual-form" id="mapManualForm">
+                    <div class="map-manual-header">
+                        <h4>Nueva relaci&oacute;n manual</h4>
+                        <button class="map-manual-close" id="manualFormClose">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        </button>
+                    </div>
+                    <div class="map-manual-body">
+                        <label class="map-manual-field">
+                            <span>Documento origen</span>
+                            <select class="map-manual-select" id="manualSource">
+                                <option value="">Seleccionar...</option>
+                            </select>
+                        </label>
+                        <label class="map-manual-field">
+                            <span>Documento destino</span>
+                            <select class="map-manual-select" id="manualTarget">
+                                <option value="">Seleccionar...</option>
+                            </select>
+                        </label>
+                        <label class="map-manual-field">
+                            <span>Tipo de relaci&oacute;n</span>
+                            <select class="map-manual-select" id="manualType">
+                                <option>Relacionado</option>
+                                <option>Referencia</option>
+                                <option>Complementa</option>
+                                <option>Sustituye</option>
+                                <option>Contin&uacute;a</option>
+                                <option>Depende de</option>
+                            </select>
+                        </label>
+                        <button class="map-btn map-btn-primary map-btn-block" id="manualSaveBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Crear relaci&oacute;n
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="map-footer">
+            <div class="map-legend">
+                <span class="map-legend-label">Leyenda:</span>
+                <div class="map-legend-items">
+                    <span class="map-legend-item"><span class="map-legend-dot" style="background:var(--primary);"></span>Generado</span>
+                    <span class="map-legend-item"><span class="map-legend-dot" style="background:var(--secondary);"></span>Subido</span>
+                    <span class="map-legend-item"><span class="map-legend-dot" style="background:var(--warning);"></span>Modificado</span>
+                    <span class="map-legend-item"><span class="map-legend-dot" style="background:var(--muted);"></span>Archivado</span>
+                    <span class="map-legend-sep"></span>
+                    <span class="map-legend-item"><span class="map-legend-line map-line-ia"></span>IA</span>
+                    <span class="map-legend-item"><span class="map-legend-line map-line-manual"></span>Manual</span>
+                </div>
+            </div>
+            <div class="map-stats">
+                <div class="map-stat"><span class="map-stat-value" id="statDocs">0</span><span class="map-stat-label">Documentos</span></div>
+                <div class="map-stat"><span class="map-stat-value" id="statIa">0</span><span class="map-stat-label">Relac. IA</span></div>
+                <div class="map-stat"><span class="map-stat-value" id="statManual">0</span><span class="map-stat-label">Relac. manuales</span></div>
+            </div>
+        </footer>
+    </section>
+
+</main>
+
+</body>
+</html>

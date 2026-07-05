@@ -1,0 +1,109 @@
+/* ============================
+   DROPDOWNS
+   ============================ */
+
+.dropdown{
+    position:relative;
+}
+
+.dropdown-menu{
+    position:absolute;
+    top:calc(100% + 6px);
+    right:0;
+    min-width:200px;
+    background:var(--bg-elevated);
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    box-shadow:var(--shadow-lg);
+    padding:6px;
+    display:none;
+    z-index:var(--z-dropdown);
+    animation:slideDown .2s ease;
+}
+.dropdown.open .dropdown-menu{
+    display:block;
+}
+
+.dropdown-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 14px;
+    border-radius:var(--radius-sm);
+    color:var(--text-secondary);
+    font-size:var(--text-sm);
+    transition:all var(--transition-base);
+    cursor:pointer;
+    text-decoration:none;
+}
+.dropdown-item:hover{
+    background:rgba(255,255,255,.06);
+    color:var(--text);
+}
+.dropdown-item svg{
+    color:var(--muted);
+    flex-shrink:0;
+}
+.dropdown-item.active{
+    background:var(--primary-light);
+    color:var(--primary);
+}
+
+.dropdown-divider{
+    height:1px;
+    background:var(--line);
+    margin:6px 0;
+}
+
+/* Dashboard sidebar submenu */
+.menu-group{
+    position:relative;
+}
+.menu-toggle{
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:none;
+    border:none;
+    color:var(--muted);
+    padding:12px;
+    border-radius:var(--radius-md);
+    font:inherit;
+    cursor:pointer;
+    transition:background var(--transition-base);
+    text-align:left;
+}
+.menu-toggle:hover{
+    background:#1e293b;
+    color:white;
+}
+.menu-toggle span{
+    transition:transform var(--transition-slow);
+}
+.menu-group.open .menu-toggle span{
+    transform:rotate(180deg);
+}
+.submenu{
+    display:none;
+    margin-top:8px;
+    padding-left:8px;
+    border-left:2px solid rgba(37,99,235,.4);
+}
+.menu-group.open .submenu{
+    display:block;
+    animation:slideDown .2s ease;
+}
+.submenu a{
+    display:block;
+    padding:10px 12px;
+    border-radius:var(--radius-md);
+    color:var(--muted);
+    text-decoration:none;
+    font-size:.9rem;
+    transition:all var(--transition-base);
+}
+.submenu a:hover{
+    background:#1e293b;
+    color:white;
+}

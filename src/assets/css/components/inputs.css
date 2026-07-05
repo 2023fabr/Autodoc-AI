@@ -1,0 +1,52 @@
+/* ============================
+   INPUTS
+   ============================ */
+
+input, textarea, select{
+    width:100%;
+    color:white;
+    background:#0b1220;
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    outline:none;
+    padding:14px;
+    font:inherit;
+    transition:border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+input:focus, textarea:focus, select:focus{
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(46,117,182,.22);
+}
+
+textarea{
+    resize:vertical;
+    line-height:1.6;
+}
+
+.input-group{
+    display:flex;
+    align-items:center;
+    gap:0;
+}
+.input-group .form-control:first-child{
+    border-radius:var(--radius-md) 0 0 var(--radius-md);
+}
+.input-group .form-control:last-child{
+    border-radius:0 var(--radius-md) var(--radius-md) 0;
+}
+
+.input-search{
+    position:relative;
+}
+.input-search input{
+    padding-left:44px;
+}
+.input-search .search-icon{
+    position:absolute;
+    left:14px;
+    top:50%;
+    transform:translateY(-50%);
+    color:var(--muted);
+    pointer-events:none;
+}

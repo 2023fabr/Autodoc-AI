@@ -1,0 +1,38 @@
+/* ============================
+   TABLES
+   ============================ */
+
+.table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--panel);
+    border-radius:var(--radius-md);
+    overflow:hidden;
+}
+
+.table thead{
+    background:#1e293b;
+}
+
+.table th{
+    text-align:left;
+    padding:18px;
+    font-weight:var(--font-semibold);
+    font-size:var(--text-sm);
+    color:var(--muted);
+}
+
+.table td{
+    padding:18px;
+    border-top:1px solid rgba(255,255,255,.05);
+}
+
+.table tr:hover{
+    background:#1a2234;
+}
+
+.table-empty{
+    text-align:center;
+    color:var(--muted);
+    padding:40px 20px;
+}
